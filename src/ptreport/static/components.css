@@ -497,3 +497,9 @@ pre.code code { padding: 0; background: none; border: 0; font-size: inherit; }
 @media (max-width: 820px) { .grid-history, .grid-version-4 { grid-template-columns: minmax(0, 1fr); } .history-row { grid-template-columns: minmax(0, 1fr) auto; } }
 
 mark { background: #ffe066; color: #1a1a1a; padding: 0 .15em; border-radius: 2px; }
+
+/* Findings flagged "do not report": dark-red, struck-through row in the panel list */
+.table tr.row-excluded { background: #3a0f0f; }
+.table tr.row-excluded td { color: #e39a9a; text-decoration: line-through; }
+.table tr.row-excluded td a, .table tr.row-excluded .chip { color: #e39a9a; text-decoration: line-through; }
+.table tr.row-excluded:hover { background: #4a1414; }

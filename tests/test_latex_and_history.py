@@ -165,7 +165,9 @@ def test_status_change_is_recorded_and_manual_entries(client, csrf, make_report,
     assert "Status: Open → Fixed" in html and "Retest 2: fixed" in html and "Anna Nowak" in html
 
     assert client.post(f"/history/{note['id']}/delete", data={"_csrf": csrf}).status_code == 302
-    assert len(repo.list_history(conn, fid)) == 1
+    remaining = repo.list_history(conn, fid)
+    assert all(h["kind"] != "note" for h in remaining)  # the manual note is gone
+    assert any(h["kind"] == "status" for h in remaining)  # the auto status-change entry stays
     conn.close()
 
 

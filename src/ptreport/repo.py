@@ -30,6 +30,13 @@ FINDING_FIELDS = (
     "description", "impact", "technical_details", "poc", "remediation", "refs",
     "external_id", "confidence", "retest_result", "retest_date", "retest_notes",
 )
+FINDING_FIELD_LABELS = {
+    "title": "tytuł", "severity": "severity", "cvss_version": "CVSS", "cvss_vector": "wektor CVSS",
+    "cvss_score": "score CVSS", "cwe": "CWE", "description": "opis", "impact": "wpływ",
+    "technical_details": "szczegóły techniczne", "poc": "PoC", "remediation": "rekomendacja",
+    "refs": "referencje", "external_id": "ID zewnętrzne", "confidence": "pewność",
+    "retest_result": "wynik retestu", "retest_date": "data retestu", "retest_notes": "notatki retestu",
+}
 EVIDENCE_FIELDS = ("title", "request", "response", "source")
 CODE_FIELDS = ("title", "location", "language", "code", "note")
 ATTACHMENT_META = ("id, finding_id, position, caption, mime, sha256, length(data) AS size, created_at, "
@@ -269,6 +276,15 @@ def update_finding(conn: sqlite3.Connection, finding: dict, data: dict, author: 
             create_history_entry(conn, finding, {
                 "date": date.today().isoformat(), "author": author, "kind": "status",
                 "status_from": old_status, "status_to": new_status, "description": "",
+            })
+        # Change history: record which other fields were edited on this save.
+        changed = [f for f in FINDING_FIELDS
+                   if f != "status" and str(finding.get(f) or "") != str(data.get(f) or "")]
+        if changed:
+            create_history_entry(conn, finding, {
+                "date": date.today().isoformat(), "author": author, "kind": "edit",
+                "status_from": "", "status_to": "",
+                "description": "Zmieniono: " + ", ".join(FINDING_FIELD_LABELS.get(f, f) for f in changed),
             })
         conn.execute(
             f"UPDATE findings SET {assignments}, updated_at = datetime('now') WHERE id = ?",

@@ -79,7 +79,7 @@
           <thead><tr><th scope="col"><span class="visually-hidden">Order</span></th><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Severity</th><th scope="col" class="col-cvss">{{ cvss_header }}</th><th scope="col">CWE</th><th scope="col">Targets</th><th scope="col">Status</th>{% if retest_mode %}<th scope="col">Retest</th>{% endif %}</tr></thead>
           <tbody>
             {% for f in findings %}
-              <tr>
+              <tr{% if f.status == 'not_reported' %} class="row-excluded" title="Status: do not report — excluded from the exported report"{% endif %}>
                 <td class="col-order"><span class="order-ctrl">
                   {% if loop.first %}<button class="btn btn-icon btn-sm btn-ghost" type="button" aria-label="Move {{ f.display_id }} up" disabled>{{ icon('arrow-up') }}</button>
                   {% else %}{{ post_button(url_for('web.finding_move', finding_id=f.id), '', 'btn btn-icon btn-sm btn-ghost', fields={'direction': 'up'}, icon_name='arrow-up', aria_label='Move ' ~ f.display_id ~ ' up') }}{% endif %}

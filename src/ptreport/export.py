@@ -30,6 +30,7 @@ from ptreport.rendering import (
     TARGET_KIND_LABELS,
 )
 from ptreport.validation import (
+    EXCLUDED_STATUSES,
     FILE_MAX_PER_FINDING,
     IMAGE_MAX_PER_FINDING,
     SEVERITIES,
@@ -55,7 +56,8 @@ EXPORT_FORMAT = "ptreport"
 EXPORT_VERSION = 1
 
 
-def build_context(conn: sqlite3.Connection, report_id: int, inline_images: bool = False) -> dict | None:
+def build_context(conn: sqlite3.Connection, report_id: int, inline_images: bool = False,
+                  for_export: bool = False) -> dict | None:
     """Everything a report view or export needs.
 
     Screenshots are numbered as figures across the report. With ``inline_images`` each one carries a
@@ -66,6 +68,10 @@ def build_context(conn: sqlite3.Connection, report_id: int, inline_images: bool 
         return None
     targets = repo.list_targets(conn, report_id)
     findings = repo.list_findings(conn, report_id)
+    if for_export:
+        # Findings flagged "do not report" stay in the panel and the JSON backup but are dropped from
+        # the rendered report (and all its counts, tables and CWE groups).
+        findings = [f for f in findings if f["status"] not in EXCLUDED_STATUSES]
     settings = repo.get_settings(conn)
     all_attachments = [a for f in findings for a in f["attachments"]]
     blobs = repo.attachment_data(conn, [a["id"] for a in all_attachments]) if inline_images else {}
@@ -184,7 +190,8 @@ def render_download(conn: sqlite3.Connection, report_id: int, fmt: str) -> tuple
     PDF/TeX may raise :class:`ptreport.latex.LatexError`."""
     from ptreport import latex
 
-    ctx = build_context(conn, report_id, inline_images=True)
+    # JSON is a backup/round-trip format: keep every finding. The human-readable formats drop "do not report".
+    ctx = build_context(conn, report_id, inline_images=True, for_export=(fmt != "json"))
     if ctx is None:
         return None
     mimetype, ext = DOWNLOAD_FORMATS[fmt]

@@ -22,8 +22,10 @@ SEVERITIES = ("critical", "high", "medium", "low", "info")
 SEVERITY_RANK = {s: i for i, s in enumerate(SEVERITIES)}
 FINDING_STATUSES = (
     "open", "partially_fixed", "not_fixed", "fixed", "risk_accepted", "wont_fix", "false_positive", "not_a_bug",
-    "cannot_verify",
+    "cannot_verify", "not_reported",
 )
+# Statuses that exclude a finding from the exported report (kept in the panel and the JSON backup).
+EXCLUDED_STATUSES = ("not_reported",)
 # Statuses that still need work: counted as "open" in report lists, summaries and the CLI.
 OPEN_STATUSES = ("open", "partially_fixed", "not_fixed")
 CONFIDENCE_LEVELS = ("certain", "probable", "unknown")

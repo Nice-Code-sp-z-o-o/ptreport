@@ -233,11 +233,11 @@ SEVERITY_LABELS = {
 STATUS_LABELS = {
     "en": {"open": "Open", "partially_fixed": "Partially fixed", "not_fixed": "Not fixed", "fixed": "Fixed",
            "risk_accepted": "Risk accepted", "wont_fix": "Won't fix", "false_positive": "False positive",
-           "not_a_bug": "Not a bug", "cannot_verify": "Cannot verify"},
+           "not_a_bug": "Not a bug", "cannot_verify": "Cannot verify", "not_reported": "Do not report"},
     "pl": {"open": "Otwarta", "partially_fixed": "Częściowo naprawiona", "not_fixed": "Nienaprawiona",
            "fixed": "Naprawiona", "risk_accepted": "Ryzyko zaakceptowane", "wont_fix": "Nie zostanie naprawiona",
            "false_positive": "Fałszywie pozytywna", "not_a_bug": "Nie jest błędem",
-           "cannot_verify": "Nie można zweryfikować"},
+           "cannot_verify": "Nie można zweryfikować", "not_reported": "Nie raportować"},
 }
 TARGET_KIND_LABELS = {
     "en": {"web": "Web application", "api": "API", "host": "Host", "network": "Network range",

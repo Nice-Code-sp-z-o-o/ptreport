@@ -22,6 +22,7 @@ REPORT_FIELDS = (
     "finding_prefix", "executive_summary", "scope", "methodology", "id_format",
     "vendor_name", "vendor_contact", "report_version", "report_date",
     "show_version_history", "show_finding_history", "classification", "group_by_cwe",
+    "cvss_version",
 )
 TARGET_FIELDS = ("name", "kind", "address", "description")
 FINDING_FIELDS = (

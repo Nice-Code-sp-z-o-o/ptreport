@@ -188,6 +188,7 @@ def validate_report(data: Mapping[str, Any]) -> tuple[dict, dict]:
     if start and end and end < start:
         v.errors["end_date"] = "End date cannot be before the start date."
     v.choice("language", LANGUAGES, "en", label="Report language")
+    v.choice("cvss_version", CVSS_VERSIONS, "4.0", label="CVSS standard")
 
     prefix_raw = data.get("finding_prefix")
     if isinstance(prefix_raw, str):

@@ -90,12 +90,12 @@
 
     <section class="panel stack-lg" aria-labelledby="writeup-h">
       <h2 id="writeup-h">Write-up</h2>
-      {{ textarea('description', 'Description', values, errors, rows=6, hint='What the vulnerability is and where it was found.', assist=(report.language if ai_enabled else None)) }}
-      {{ textarea('impact', 'Impact', values, errors, rows=4, hint='What an attacker can achieve.', assist=(report.language if ai_enabled else None)) }}
-      {{ textarea('technical_details', 'Technical details', values, errors, rows=8, mono=True, hint='Root cause, affected parameters/endpoints, versions. Use ``` fences for code.', assist=(report.language if ai_enabled else None)) }}
-      {{ textarea('poc', 'Proof of Concept', values, errors, rows=10, mono=True, hint='Reproduction steps, payloads, commands. Raw HTTP requests/responses go in "HTTP evidence" below.') }}
-      {{ textarea('remediation', 'Remediation', values, errors, rows=5, assist=(report.language if ai_enabled else None)) }}
-      {{ textarea('refs', 'References', values, errors, rows=3, mono=True, hint='One per line. http(s) links become clickable in the report.') }}
+      {{ textarea('description', 'Description', values, errors, rows=12, hint='What the vulnerability is and where it was found.', assist=(report.language if ai_enabled else None)) }}
+      {{ textarea('impact', 'Impact', values, errors, rows=8, hint='What an attacker can achieve.', assist=(report.language if ai_enabled else None)) }}
+      {{ textarea('technical_details', 'Technical details', values, errors, rows=16, mono=True, hint='Root cause, affected parameters/endpoints, versions. Use ``` fences for code.', assist=(report.language if ai_enabled else None)) }}
+      {{ textarea('poc', 'Proof of Concept', values, errors, rows=20, mono=True, hint='Reproduction steps, payloads, commands. Raw HTTP requests/responses go in "HTTP evidence" below.') }}
+      {{ textarea('remediation', 'Remediation', values, errors, rows=10, assist=(report.language if ai_enabled else None)) }}
+      {{ textarea('refs', 'References', values, errors, rows=6, mono=True, hint='One per line. http(s) links become clickable in the report.') }}
     </section>
 
     <section class="panel stack-lg" id="retest" aria-labelledby="retest-h">

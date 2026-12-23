@@ -300,7 +300,7 @@ def _parse_finding_form(report: dict, finding_id: int | None = None) -> tuple[di
 def finding_new(report_id: int):
     report = _report_or_404(report_id)
     if request.method == "GET":
-        values = {"status": "open", "cvss_version": "3.1"}
+        values = {"status": "open", "cvss_version": report.get("cvss_version") or "4.0"}
         template_id = request.args.get("template", "")
         if template_id.isdigit():
             template = repo.get_template(get_db(), int(template_id))

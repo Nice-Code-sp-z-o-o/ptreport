@@ -15,6 +15,7 @@
     <div class="grid-2">
       {{ input('title', 'Report title', values, errors, required=True, maxlength=300, placeholder='External web application penetration test') }}
       {{ select('language', 'Report language', values, errors, languages, {'en': 'English', 'pl': 'Polski'}) }}
+      {{ select('cvss_version', 'CVSS standard', values, errors, ['4.0', '3.1', '3.0', '2.0'], {'4.0': 'CVSS 4.0', '3.1': 'CVSS 3.1', '3.0': 'CVSS 3.0', '2.0': 'CVSS 2.0'}) }}
       {{ input('client_name', 'Client', values, errors, maxlength=300) }}
       {{ input('assessor', 'Assessor(s)', values, errors, maxlength=300,
                pattern="[\\p{L}\\s.,'&\\-]*",

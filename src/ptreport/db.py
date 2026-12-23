@@ -325,6 +325,10 @@ MIGRATIONS: list[str] = [
     );
     CREATE INDEX idx_code_evidence_finding ON code_evidence(finding_id, position);
     """,
+    # 16: per-report CVSS standard - the project chooses which CVSS version its findings use
+    """
+    ALTER TABLE reports ADD COLUMN cvss_version TEXT NOT NULL DEFAULT '4.0';
+    """,
 ]
 
 

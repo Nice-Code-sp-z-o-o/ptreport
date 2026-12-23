@@ -174,3 +174,7 @@ form.merge-form { display: inline-flex; gap: var(--sp-2); align-items: center; }
 .code-edit > summary::-webkit-details-marker { display: none; }
 .code-edit[open] { padding: var(--sp-3); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius-lg); }
 .code-edit[open] > summary { margin-bottom: var(--sp-3); }
+
+/* Finding form: write-up textareas full width (override readable-measure cap) */
+#finding-form .textarea,
+#finding-form .textarea.is-mono { max-width: none; }

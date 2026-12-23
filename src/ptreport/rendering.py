@@ -1,8 +1,9 @@
 """Safe rendering helpers for user-supplied text.
 
-Free-text fields are plain text with one extension: fenced code blocks
-(```lang ... ```) and inline `code`. Everything is HTML-escaped first, so
-payloads such as ``<script>`` in a PoC are always shown, never executed.
+Free-text fields are plain text with a few extensions: fenced code blocks
+(```lang ... ```), inline `code`, **bold** and ==highlight== (rendered as
+``<mark>``). Everything is HTML-escaped first, so payloads such as
+``<script>`` in a PoC are always shown, never executed.
 """
 
 from __future__ import annotations
@@ -64,7 +65,7 @@ def _table_cells(line: str) -> list[str]:
     cells = re.split(r"(?<!\\)\|", inner)
     return [c.strip().replace("\\|", "|") for c in cells]
 _BULLET = re.compile(r"^\s*[-*•]\s+(\S.*)$")
-_INLINE = re.compile(r"`([^`\n]+)`|\*\*([^*\n]+)\*\*|(https?://[^\s<>\"'`]+)")
+_INLINE = re.compile(r"`([^`\n]+)`|\*\*([^*\n]+)\*\*|(https?://[^\s<>\"'`]+)|==([^=\n]+)==")
 _URL_TRAIL = ".,;:)"
 
 
@@ -149,6 +150,8 @@ def inline_tokens(text: str) -> list[tuple[str, str]]:
             out.append(("code", m.group(1)))
         elif m.group(2) is not None:
             out.append(("bold", m.group(2)))
+        elif m.group(4) is not None:
+            out.append(("mark", m.group(4)))
         else:
             url, trail = m.group(3), ""
             while url and url[-1] in _URL_TRAIL:
@@ -169,6 +172,8 @@ def _inline_html(text: str) -> str:
             parts.append(f"<code>{escape(value)}</code>")
         elif kind == "bold":
             parts.append(f"<strong>{escape(value)}</strong>")
+        elif kind == "mark":
+            parts.append(f"<mark>{escape(value)}</mark>")
         elif kind == "url" and _URL.match(value):
             parts.append(f'<a href="{escape(value)}" rel="noopener noreferrer">{escape(value)}</a>')
         else:

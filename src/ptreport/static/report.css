@@ -256,3 +256,5 @@ h2 .num, h3 .num { color: var(--brand, #1D3557); margin-right: .35rem; }
 .retest-not_fixed { --rt: var(--c-sev-critical); }
 .retest-not_tested { --rt: var(--muted); }
 .retest-counts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .5rem 0 1rem; }
+
+mark { background: #fff3a0; color: #1a1a1a; padding: 0 .15em; border-radius: 2px; }

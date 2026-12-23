@@ -239,11 +239,21 @@ def _finding_form(report: dict, finding: dict | None, values: dict, errors: dict
                   file_values: dict | None = None, file_errors: dict | None = None,
                   history_values: dict | None = None, history_errors: dict | None = None,
                   code_values: dict | None = None, code_errors: dict | None = None):
+    prev_id = next_id = None
+    if finding is not None:
+        order = [r[0] for r in get_db().execute(
+            "SELECT id FROM findings WHERE report_id = ? ORDER BY position, id", (report["id"],)).fetchall()]
+        if finding["id"] in order:
+            idx = order.index(finding["id"])
+            prev_id = order[idx - 1] if idx > 0 else None
+            next_id = order[idx + 1] if idx + 1 < len(order) else None
     return (
         render_template(
             "findings/form.html",
             report=report,
             finding=finding,
+            prev_id=prev_id,
+            next_id=next_id,
             display_id=repo.finding_display_id(report, finding, repo.get_settings(get_db())) if finding else None,
             values=values,
             errors=errors,

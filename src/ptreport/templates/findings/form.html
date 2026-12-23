@@ -8,6 +8,15 @@
     <h1>{% if finding %}<span class="mono muted">{{ display_id }}</span> {{ finding.title }}{% else %}New finding{% endif %}</h1>
     {% if finding %}<div class="cluster">{% if finding.origin %}<span class="chip pill-src pill-ai" title="{{ finding.origin }}">{{ icon('bot') }}AI<span class="visually-hidden">: added from an AI proposal ({{ finding.origin }})</span></span>{% endif %}{{ severity_badge(finding.severity) }}</div>{% endif %}
   </div>
+  {% if finding %}
+  <nav class="cluster finding-nav" aria-label="Finding navigation">
+    {% if prev_id %}<a class="btn btn-sm" href="{{ url_for('web.finding_edit', finding_id=prev_id) }}">&larr; Previous</a>
+    {% else %}<span class="btn btn-sm" aria-disabled="true" style="visibility:hidden">&larr; Previous</span>{% endif %}
+    <a class="btn btn-sm btn-ghost" href="{{ url_for('web.report_detail', report_id=report.id, _anchor='findings') }}">All findings</a>
+    {% if next_id %}<a class="btn btn-sm" href="{{ url_for('web.finding_edit', finding_id=next_id) }}">Next &rarr;</a>
+    {% else %}<span class="btn btn-sm" aria-disabled="true" style="visibility:hidden">Next &rarr;</span>{% endif %}
+  </nav>
+  {% endif %}
   {% if errors %}{{ flash('error', 'Please fix the highlighted fields.') }}{% endif %}
 
   {% if not finding and templates %}

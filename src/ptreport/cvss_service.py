@@ -144,7 +144,7 @@ def _m(key: str, name: str, values: list[tuple[str, str]]) -> dict:
     return {"key": key, "name": name, "values": [{"key": k, "name": n} for k, n in values]}
 
 
-_CIA3 = [("H", "High"), ("L", "Low"), ("N", "None")]
+_CIA3 = [("N", "None"), ("L", "Low"), ("H", "High")]
 
 _V3_GROUPS = [
     {
@@ -174,7 +174,7 @@ _V3_GROUPS = [
 ]
 
 _CIA2 = [("N", "None"), ("P", "Partial"), ("C", "Complete")]
-_CIA4 = [("H", "High"), ("L", "Low"), ("N", "None")]
+_CIA4 = [("N", "None"), ("L", "Low"), ("H", "High")]
 
 METRIC_DEFINITIONS: dict[str, dict] = {
     "4.0": {

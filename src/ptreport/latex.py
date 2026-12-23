@@ -131,6 +131,10 @@ def _inline_tex(text: str) -> str:
             parts.append(rf"\texttt{{{escape_tex(value)}}}")
         elif kind == "bold":
             parts.append(rf"\textbf{{{escape_tex(value)}}}")
+        elif kind == "mark":
+            # Highlight renders as yellow background in HTML; in PDF we fall back to bold to avoid
+            # requiring extra LaTeX packages (soul/xcolor) in user-customised templates.
+            parts.append(rf"\textbf{{{escape_tex(value)}}}")
         elif kind == "url":
             parts.append(_href(value))
         else:
